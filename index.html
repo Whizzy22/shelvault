@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShelVault</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+
+    <div class="app">
+      <!-- Header -->
+      <header>
+        <div class="logo">
+          <span class="logo-icon">◈</span>
+          <span class="logo-text">ShelVault</span>
+        </div>
+        <div class="network-badge">● Shelbynet</div>
+      </header>
+
+      <!-- Step 1: Connect Wallet -->
+      <section class="card" id="step-wallet">
+        <div class="step-label"><span>01</span> Connect Wallet</div>
+        <div class="card-body">
+          <p class="card-desc">Connect your Petra wallet to get started. Make sure it's set to <strong>Shelbynet</strong> in settings.</p>
+          <div id="wallet-disconnected">
+            <button class="btn btn-primary" id="connect-btn">
+              <span class="btn-icon">◈</span> Connect Petra Wallet
+            </button>
+            <p class="hint">Don't have Petra? <a href="https://petra.app/" target="_blank">Download here →</a></p>
+          </div>
+          <div id="wallet-connected" class="hidden">
+            <div class="wallet-info">
+              <div class="wallet-address-box">
+                <span class="label">Wallet Address</span>
+                <span class="mono" id="wallet-address">—</span>
+              </div>
+              <div class="wallet-balances">
+                <div class="balance-chip">
+                  <span class="label">APT</span>
+                  <span class="value" id="bal-apt">—</span>
+                </div>
+                <div class="balance-chip">
+                  <span class="label">ShelbyUSD</span>
+                  <span class="value" id="bal-susd">—</span>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-ghost" id="disconnect-btn">Disconnect</button>
+          </div>
+        </div>
+        <div class="step-check" id="check-wallet">✓</div>
+      </section>
+
+      <!-- Step 2: Get Faucet Tokens -->
+      <section class="card locked" id="step-faucet">
+        <div class="step-label"><span>02</span> Get Testnet Tokens</div>
+        <div class="card-body">
+          <p class="card-desc">You need both tokens before uploading. <strong>APT</strong> pays gas fees. <strong>ShelbyUSD</strong> pays for storage.</p>
+          <div class="faucet-row">
+            <div class="faucet-item">
+              <div class="token-badge apt">APT</div>
+              <div class="token-info">
+                <span class="token-name">Aptos Gas Token</span>
+                <span class="token-desc">For transaction fees</span>
+              </div>
+              <button class="btn btn-secondary" id="faucet-apt-btn">Claim APT</button>
+            </div>
+            <div class="faucet-item">
+              <div class="token-badge susd">$</div>
+              <div class="token-info">
+                <span class="token-name">ShelbyUSD</span>
+                <span class="token-desc">For storage payments</span>
+              </div>
+              <button class="btn btn-secondary" id="faucet-susd-btn">Claim ShelbyUSD</button>
+            </div>
+          </div>
+          <div id="faucet-status" class="inline-status hidden"></div>
+        </div>
+        <div class="step-check" id="check-faucet">✓</div>
+      </section>
+
+      <!-- Step 3: Upload File -->
+      <section class="card locked" id="step-upload">
+        <div class="step-label"><span>03</span> Upload to Shelby</div>
+        <div class="card-body">
+          <p class="card-desc">Upload any file to Shelby's decentralized network. You'll get a permanent Shelby link back.</p>
+
+          <!-- Drop Zone -->
+          <div class="drop-zone" id="drop-zone">
+            <div class="drop-icon">⬆</div>
+            <p class="drop-text">Drag & drop your file here</p>
+            <p class="drop-sub">or</p>
+            <label for="file-input" class="btn btn-ghost">Browse File</label>
+            <input type="file" id="file-input" hidden />
+          </div>
+
+          <!-- File Preview -->
+          <div id="file-preview" class="file-preview hidden">
+            <div class="file-icon">📄</div>
+            <div class="file-meta">
+              <span class="file-name" id="file-name">—</span>
+              <span class="file-size" id="file-size">—</span>
+            </div>
+            <button class="clear-btn" id="clear-file">✕</button>
+          </div>
+
+          <button class="btn btn-primary full-width" id="upload-btn" disabled>
+            Upload to Shelby Network
+          </button>
+          <div id="upload-status" class="inline-status hidden"></div>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section id="results-section" class="hidden">
+        <h2 class="results-title">Uploaded Files</h2>
+        <ul id="results-list"></ul>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
